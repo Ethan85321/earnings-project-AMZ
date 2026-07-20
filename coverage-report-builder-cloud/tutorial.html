@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy Clean Article — How to Use</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f8f9fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2a7ae2 0%, #1a4fa0 100%);
+      color: white;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* OS Selector */
+    .os-selector {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      background: white;
+      border-bottom: 1px solid #eee;
+    }
+    .os-btn {
+      padding: 10px 24px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .os-btn:hover {
+      border-color: #2a7ae2;
+      color: #2a7ae2;
+    }
+    .os-btn.active {
+      border-color: #2a7ae2;
+      background: #e8f0fe;
+      color: #2a7ae2;
+      font-weight: 600;
+    }
+    .os-label {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .os-confirm {
+      font-size: 12px;
+      color: #4caf50;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 500;
+    }
+
+    .content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .step {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .step-number {
+      width: 36px;
+      height: 36px;
+      background: #2a7ae2;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-content h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-content p {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    .mock-btn {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+    .mock-btn.grey { background: #f0f0f0; color: #333; }
+    .mock-btn.blue { background: #2a7ae2; color: white; }
+    .mock-btn.red { background: #fdeaea; color: #c00; }
+    kbd {
+      display: inline-block;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-family: monospace;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+    .tip {
+      background: #e8f4fd;
+      border-left: 4px solid #2a7ae2;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #1a5fa0;
+    }
+    .mock-queue {
+      margin-top: 12px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+    .mock-queue-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .mock-queue-item:last-child { border-bottom: none; }
+    .mock-queue-item .trash { color: #d32f2f; font-size: 12px; }
+    .mock-queue-item .pub { font-weight: 700; color: #2a7ae2; }
+    .shortcut-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .shortcut-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    .shortcut-table td:first-child {
+      font-weight: 600;
+      width: 140px;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px;
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* OS-specific content */
+    .win-only, .mac-only { display: none; }
+    body.os-windows .win-only { display: inline; }
+    body.os-mac .mac-only { display: inline; }
+  </style>
+</head>
+<body class="os-windows">
+  <div class="hero">
+    <h1>Copy Clean Article</h1>
+    <p>Extract clean text from news articles, queue multiple stories, and copy them all to clipboard — formatted and ready to paste into your report.</p>
+  </div>
+
+  <div class="os-selector">
+    <div>
+      <p class="os-label">I'm using:</p>
+      <button class="os-btn active" id="osWindows">Windows PC</button>
+      <button class="os-btn" id="osMac">Mac</button>
+      <p class="os-confirm" id="osConfirm"></p>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h2>Add articles to your queue</h2>
+        <p>Open an article in a browser tab, click the extension icon, then click:</p>
+        <span class="mock-btn grey">+ Add tab</span>
+        <p style="margin-top:10px;">The article's text is extracted and added to your queue. A badge on the extension icon shows how many are queued.</p>
+        <div class="tip">Keyboard shortcut: <span class="win-only"><kbd>Alt</kbd> + <kbd>C</kbd></span><span class="mac-only"><kbd>⌥ Option</kbd> + <kbd>C</kbd></span> adds the current tab instantly.</div>
+        <div class="tip" style="margin-top:8px;">For paywalled publications, make sure you're logged in first. The extension extracts whatever text is visible on the page — if you're not logged in, you'll only get the preview text.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h2>Add multiple tabs at once</h2>
+        <p>Select multiple tabs (hold <span class="win-only"><kbd>Ctrl</kbd></span><span class="mac-only"><kbd>⌘ Cmd</kbd></span> and click each tab), then click:</p>
+        <span class="mock-btn grey">+ Add highlighted</span>
+        <p style="margin-top:10px;">All highlighted tabs are added to the queue in one step.</p>
+        <div class="tip">Keyboard shortcut: <span class="win-only"><kbd>Alt</kbd> + <kbd>A</kbd></span><span class="mac-only"><kbd>⌥ Option</kbd> + <kbd>A</kbd></span> adds all highlighted tabs.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h2>Review your queue</h2>
+        <p>The popup shows every queued article in <strong>Publication: Headline</strong> format so you know exactly what's included:</p>
+        <div class="mock-queue">
+          <div class="mock-queue-item"><span class="trash">🗑</span> <span><span class="pub">AdExchanger</span>: LinkedIn expands CTV ad buying through Amazon DSP</span></div>
+          <div class="mock-queue-item"><span class="trash">🗑</span> <span><span class="pub">Marketing Dive</span>: Amazon, LinkedIn help advertisers reach professionals</span></div>
+          <div class="mock-queue-item"><span class="trash">🗑</span> <span><span class="pub">Digiday</span>: Media Buying Briefing: What buyers expect</span></div>
+        </div>
+        <p style="margin-top:10px;">Click the <span style="color:#d32f2f;">🗑</span> trash icon to remove any article you don't want included.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h2>Copy all to clipboard</h2>
+        <p>When your queue looks right, click:</p>
+        <span class="mock-btn blue">Copy all</span>
+        <p style="margin-top:10px;">All queued articles are combined and copied to your clipboard with formatting intact — bold headlines, clickable links, and bullet points. Paste directly into Word or Google Docs.</p>
+        <p>The queue clears automatically after copying, and the articles move to your copy history.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <h2>Check your copy history</h2>
+        <p>The "Recently copied" section at the bottom of the popup shows what you've already copied. Use this to avoid duplicates or confirm what's in your report.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">⚡</div>
+      <div class="step-content">
+        <h2>Keyboard shortcuts</h2>
+        <table class="shortcut-table">
+          <tr>
+            <td><span class="win-only"><kbd>Alt</kbd> + <kbd>C</kbd></span><span class="mac-only"><kbd>⌥ Option</kbd> + <kbd>C</kbd></span></td>
+            <td>Add current tab to queue</td>
+          </tr>
+          <tr>
+            <td><span class="win-only"><kbd>Alt</kbd> + <kbd>A</kbd></span><span class="mac-only"><kbd>⌥ Option</kbd> + <kbd>A</kbd></span></td>
+            <td>Add all highlighted tabs to queue</td>
+          </tr>
+          <tr>
+            <td><span class="win-only"><kbd>Ctrl</kbd> + click</span><span class="mac-only"><kbd>⌘ Cmd</kbd> + click</span></td>
+            <td>Select multiple tabs</td>
+          </tr>
+        </table>
+        <p style="margin-top:12px;">Click the <strong>?</strong> button in the popup anytime to reopen this guide.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Copy Clean Article — Built for PR coverage reports
+  </div>
+
+  <script src="tutorial.js"></script>
+</body>
+</html>

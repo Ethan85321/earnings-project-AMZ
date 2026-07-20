@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Copy Clean Article",
+  "version": "2.1.0",
+  "description": "AI-powered coverage report builder and industry news brief generator. Extract, clean, and compile articles into professional Word documents.",
+  "icons": {
+    "48": "icon-48.png",
+    "96": "icon-96.png"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Coverage Report Builder",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icon-48.png",
+      "96": "icon-96.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "settings.html",
+  "web_accessible_resources": [
+    {
+      "resources": ["tutorial.html", "dashboard.html", "dashboard.css", "dashboard.js", "cloud-sync.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "copy-clean-article": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Add current article to report"
+    },
+    "copy-all-articles": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "Add all highlighted tabs to report"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coverage Report — Review</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:#1a1a1a;background:#f5f6f8}
+.wrap{max-width:860px;margin:0 auto;padding:20px 20px 80px}
+header{padding:18px 0 12px;border-bottom:2px solid #1a1a1a;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+header h1{font-size:20px}
+header .rid{font-size:12px;color:#666}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button{font-family:inherit;cursor:pointer;border-radius:6px;font-size:13px;font-weight:600}
+.btn{background:#0073bb;color:#fff;border:none;padding:9px 18px}
+.btn:hover{background:#005a94}
+.btn:disabled{background:#9aa3ad;cursor:not-allowed}
+.btn2{background:#fff;color:#0073bb;border:1px solid #0073bb;padding:8px 14px}
+.btn2:hover{background:#eef6fb}
+#status{font-size:12px;color:#666}
+.panel{background:#fff;border:1px solid #dfe3e8;border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.panel h3{font-size:14px;margin-bottom:8px}
+#summaryBox{width:100%;min-height:100px;border:1px solid #dfe3e8;border-radius:6px;padding:10px;font-family:inherit;font-size:13px;line-height:1.5;resize:vertical}
+.elements{display:flex;gap:14px;flex-wrap:wrap}
+.elements label{display:flex;gap:6px;align-items:center;font-size:12px;cursor:pointer}
+.card{background:#fff;border:1px solid #dfe3e8;border-left:4px solid #0073bb;border-radius:8px;padding:12px 14px;margin-bottom:10px;cursor:grab}
+.card.excluded{opacity:.45;border-left-color:#c4c9cf}
+.card.dragging{opacity:.35;border-style:dashed}
+.card .hl a{font-weight:600;font-size:14.5px;color:#1a1a1a;text-decoration:none}
+.card .hl a:hover{color:#0073bb;text-decoration:underline}
+.card .pub{font-size:12px;color:#666;font-style:italic;margin:3px 0 8px}
+.card .body{font-size:12.5px;color:#333;border-top:1px dashed #dfe3e8;padding-top:8px;margin-top:8px;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row label{display:flex;gap:6px;align-items:center;font-size:12px;cursor:pointer}
+.row input[type=checkbox]{accent-color:#0073bb;width:15px;height:15px}
+.small{margin-left:auto;background:none;border:1px solid #dfe3e8;padding:3px 10px;font-size:11px;color:#666;font-weight:500}
+.small:hover{border-color:#0073bb;color:#0073bb}
+.count{font-size:12px;color:#666;margin-bottom:10px}
+.err{background:#fdecea;border:1px solid #d32f2f;color:#b71c1c;border-radius:8px;padding:12px;font-size:13px;margin-top:20px}
+.hidden{display:none}
+.note{font-size:11px;color:#888;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Coverage Report — Review</h1>
+    <span class="rid" id="metaLine"></span>
+  </header>
+
+  <div id="app" class="hidden">
+    <div class="bar">
+      <button class="btn" id="exportBtn">Export Word (.docx)</button>
+      <button class="btn2" id="refreshBtn">Refresh</button>
+      <span id="status"></span>
+    </div>
+
+    <div class="panel">
+      <h3>Topline Summary</h3>
+      <textarea id="summaryBox" placeholder="Edit the topline summary here — changes save automatically."></textarea>
+      <p class="note">Summary generation happens in the extension; here you can review and edit the text.</p>
+    </div>
+
+    <div class="panel">
+      <h3>Include in export</h3>
+      <div class="elements" id="elements">
+        <label><input type="checkbox" data-el="stats" checked> Coverage Stats</label>
+        <label><input type="checkbox" data-el="summary" checked> Topline Summary</label>
+        <label><input type="checkbox" data-el="index" checked> Coverage Index</label>
+        <label><input type="checkbox" data-el="commentary" checked> Key Commentary</label>
+        <label><input type="checkbox" data-el="fullText" checked> Article Full Text</label>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div id="cards"></div>
+  </div>
+
+  <div id="errBox" class="err hidden"></div>
+</div>
+
+<script src="/lib/docx.umd.js"></script>
+<script src="/docx-export.js"></script>
+<script src="/review.js"></script>
+</body>
+</html>

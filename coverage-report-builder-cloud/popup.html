@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      width: 320px;
+      padding: 14px;
+      color: #1a1a1a;
+    }
+    h1 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .section-label {
+      font-size: 10px; font-weight: 600; color: #888;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 6px; margin-top: 12px;
+    }
+
+    /* Add to report section */
+    .add-section {
+      background: #f8f9fa;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .add-section select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 11px;
+      margin-bottom: 8px;
+      background: white;
+    }
+    .add-actions {
+      display: flex; gap: 6px;
+    }
+    .add-actions button {
+      flex: 1; padding: 8px;
+      border: none; border-radius: 5px;
+      font: inherit; font-size: 11px; font-weight: 500;
+      cursor: pointer;
+      background: #f0f0f0; color: #333;
+    }
+    .add-actions button:hover { background: #e0e0e0; }
+    .copy-meta-btn {
+      width: 100%; margin-top: 6px; padding: 7px;
+      border: 1px dashed #ccc; border-radius: 4px;
+      background: white; font: inherit; font-size: 11px;
+      cursor: pointer; color: #555;
+    }
+    .copy-meta-btn:hover { background: #f0f5ff; border-color: #2a7ae2; color: #2a7ae2; }
+
+    /* Reports list */
+    .reports-list {
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .reports-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 8px;
+      border-bottom: 1px solid #f0f0f0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .reports-list li:hover { background: #f0f5ff; }
+    .report-name { font-weight: 500; }
+    .report-count { font-size: 10px; color: #888; }
+    .report-open {
+      font-size: 10px; color: #2a7ae2; font-weight: 500;
+    }
+
+    /* New report */
+    .new-report-row {
+      display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .new-report-row input {
+      flex: 1; padding: 6px 8px;
+      border: 1px solid #ddd; border-radius: 4px;
+      font: inherit; font-size: 11px;
+      min-width: 120px;
+    }
+    .new-report-row select {
+      padding: 6px 8px;
+      border: 1px solid #ddd; border-radius: 4px;
+      font: inherit; font-size: 11px;
+      background: white;
+    }
+    .new-report-row button {
+      padding: 6px 12px;
+      background: #2a7ae2; color: white;
+      border: none; border-radius: 4px;
+      font: inherit; font-size: 11px; font-weight: 500;
+      cursor: pointer;
+    }
+    .new-report-row button:hover { background: #1d5fb5; }
+
+    .status-bar {
+      font-size: 11px; text-align: center; padding: 6px 0;
+      color: #4caf50; min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Coverage Reports</h1>
+
+  <!-- Add articles to a report -->
+  <div class="add-section">
+    <select id="reportSelect"></select>
+    <div class="add-actions">
+      <button id="addBtn">+ Add this tab</button>
+      <button id="addAllBtn">+ Add highlighted</button>
+    </div>
+    <button class="copy-meta-btn" id="copyMetaBtn">📋 Copy page metadata</button>
+  </div>
+  <div class="status-bar" id="statusBar"></div>
+
+  <!-- Reports list -->
+  <div class="section-label">Your Reports</div>
+  <ul class="reports-list" id="reportsList"></ul>
+
+  <!-- Create new report -->
+  <div class="new-report-row">
+    <input type="text" id="newReportName" placeholder="New report name...">
+    <select id="newReportType">
+      <option value="coverage">Coverage Report</option>
+      <option value="newsBrief">News Brief</option>
+    </select>
+    <button id="createBtn">Create</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

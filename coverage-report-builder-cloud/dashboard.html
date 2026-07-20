@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coverage Report</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" id="hamburgerBtn" title="All reports">☰</button>
+      <h1 id="reportTitle" contenteditable="true" spellcheck="false">Coverage Report</h1>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline" id="syndicationBtn">🔗 Syndication</button>
+      <button class="btn btn-outline" id="elementsBtn">☰ Elements</button>
+      <button class="btn btn-outline" id="settingsBtn">⚙ Settings</button>
+      <button class="btn btn-primary" id="downloadBtn" disabled>↓ Download DOCX</button>
+    </div>
+  </div>
+
+  <!-- Reports Sidebar -->
+  <div class="reports-sidebar" id="reportsSidebar" style="display:none;">
+    <div class="sidebar-header">
+      <h3>Your Reports</h3>
+      <button class="sidebar-close" id="sidebarClose">✕</button>
+    </div>
+    <ul class="sidebar-reports-list" id="sidebarReportsList"></ul>
+    <div class="sidebar-new">
+      <input type="text" id="sidebarNewName" placeholder="New report name...">
+      <select id="sidebarNewType" class="sidebar-type-select">
+        <option value="coverage">Coverage</option>
+        <option value="newsBrief">News Brief</option>
+      </select>
+      <button id="sidebarCreateBtn">Create</button>
+    </div>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" style="display:none;"></div>
+
+  <!-- Elements Dropdown -->
+  <div class="elements-panel" id="elementsPanel" style="display:none;">
+    <div class="elements-header">Report Elements</div>
+    <div class="elements-hint">Choose what to include in the final document</div>
+    <label class="element-option">
+      <input type="checkbox" id="elStats" checked>
+      <span><span class="el-name">Coverage Stats</span>
+      <span class="el-desc">Total articles, originals, syndications, and publications count</span></span>
+    </label>
+    <label class="element-option">
+      <input type="checkbox" id="elSummary" checked>
+      <span><span class="el-name">Topline Summary</span>
+      <span class="el-desc">AI-generated executive summary of all coverage</span></span>
+    </label>
+    <label class="element-option">
+      <input type="checkbox" id="elIndex" checked>
+      <span><span class="el-name">Coverage Index</span>
+      <span class="el-desc">Table listing headline, publication, and author</span></span>
+    </label>
+    <label class="element-option">
+      <input type="checkbox" id="elCommentary">
+      <span><span class="el-name">Key Commentary</span>
+      <span class="el-desc">Highlighted quotes and notable statements</span></span>
+    </label>
+    <label class="element-option">
+      <input type="checkbox" id="elFullText" checked>
+      <span><span class="el-name">Article Full Text</span>
+      <span class="el-desc">Complete cleaned body text for each article</span></span>
+    </label>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-number" id="statTotal">0</span><span class="stat-label">total</span></div>
+    <div class="stat"><span class="stat-number" id="statOriginals">0</span><span class="stat-label">originals</span></div>
+    <div class="stat"><span class="stat-number" id="statSyndications">0</span><span class="stat-label">syndications</span></div>
+    <div class="stat"><span class="stat-number" id="statPubs">0</span><span class="stat-label">publications</span></div>
+    <div class="summary-progress-container" id="summaryProgressContainer" style="display:none;">
+      <div class="summary-progress-bar"><div class="summary-progress-fill" id="summaryProgressFill" style="width:0%"></div></div>
+      <div class="summary-progress-text" id="summaryProgressText">0 / 0</div>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+    <!-- Left: Article List -->
+    <div class="panel-left">
+      <div class="panel-header">
+        <h2>Articles</h2>
+        <div class="filter-tabs">
+          <span class="filter-tab active" data-filter="all" id="filterAll">All</span>
+          <span class="filter-tab" data-filter="included" id="filterIncluded">Included</span>
+          <span class="filter-tab" data-filter="excluded" id="filterExcluded">Excluded</span>
+        </div>
+      </div>
+      <div class="sort-bar">
+        <span class="sort-label">Sort:</span>
+        <button class="sort-btn" id="sortPublication">Publication ↕</button>
+        <button class="sort-btn" id="sortHeadline">Headline ↕</button>
+        <button class="sort-btn" id="sortCustom">Custom</button>
+      </div>
+      <div class="article-list" id="articleList"></div>
+      <div class="empty-state" id="emptyState">No articles yet. Use the extension popup to add articles.</div>
+    </div>
+
+    <!-- Right: Report Preview -->
+    <div class="panel-right">
+      <div class="preview-toolbar">
+        <h2>Preview</h2>
+        <span class="preview-elements-label" id="previewLabel"></span>
+      </div>
+      <div class="preview-content">
+        <div class="preview-doc" id="previewDoc">
+          <div class="preview-date" id="previewDate"></div>
+          <div id="previewBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script src="cloud-sync.js"></script>
+</body>
+</html>

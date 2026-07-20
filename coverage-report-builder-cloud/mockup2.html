@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coverage Report — Workspace Mockup v2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f5f6f8;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    /* --- Top Nav --- */
+    .topbar {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar h1 { font-size: 16px; font-weight: 700; }
+    .topbar .report-meta { font-size: 11px; color: #888; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-left">
+    <h1>Coverage Report</h1>
+    <span class="report-meta">FTC vs Amazon — June 2026</span>
+  </div>
+  <div class="topbar-right">
+    <div class="team-avatars">
+      <span class="avatar blue">JL</span>
+      <span class="avatar green">MK</span>
+      <span class="avatar purple">SR</span>
+      <span class="shared-label">Shared</span>
+    </div>
+    <button class="btn btn-outline" id="elementsBtn">☰ Elements</button>
+    <button class="btn btn-outline">⚙ Settings</button>
+    <button class="btn btn-primary">↓ Download DOCX</button>
+  </div>
+</div>
+<!-- Elements Dropdown Panel -->
+<div class="elements-panel" id="elementsPanel">
+  <div class="elements-header">Report Elements</div>
+  <div class="elements-hint">Choose what to include in the final document</div>
+  <label class="element-option">
+    <input type="checkbox" checked> <span class="el-name">Topline Summary</span>
+    <span class="el-desc">AI-generated executive summary of all coverage</span>
+  </label>
+  <label class="element-option">
+    <input type="checkbox" checked> <span class="el-name">Coverage Index</span>
+    <span class="el-desc">Table listing headline, publication, and author for each article</span>
+  </label>
+  <label class="element-option">
+    <input type="checkbox"> <span class="el-name">Key Commentary</span>
+    <span class="el-desc">Highlighted quotes and notable statements from coverage</span>
+  </label>
+  <label class="element-option">
+    <input type="checkbox" checked> <span class="el-name">Article Full Text</span>
+    <span class="el-desc">Complete cleaned body text for each included article</span>
+  </label>
+</div>
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-number">12</span><span class="stat-label">total</span></div>
+  <div class="stat"><span class="stat-number">9</span><span class="stat-label">included</span></div>
+  <div class="stat"><span class="stat-number">3</span><span class="stat-label">duplicates</span></div>
+  <div class="stat"><span class="stat-number">6</span><span class="stat-label">publications</span></div>
+</div>
+
+<!-- Main Layout -->
+<div class="main-layout">
+
+  <!-- Left: Article List -->
+  <div class="panel-left">
+    <div class="panel-header">
+      <h2>Articles</h2>
+      <div class="filter-tabs">
+        <span class="filter-tab active">All (12)</span>
+        <span class="filter-tab">Included (9)</span>
+        <span class="filter-tab">Excluded (3)</span>
+      </div>
+    </div>
+    <!-- Article 1: With syndication -->
+    <div class="article-item has-syndication">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">Bloomberg</span>
+        <span class="article-headline">FTC drafts complaint against Amazon over misleading ads</span>
+      </div>
+      <span class="syndication-badge">+3</span>
+    </div>
+
+    <!-- Syndication sub-items (expanded) -->
+    <div class="syndication-list">
+      <div class="syndication-item"><span class="syn-pub">Yahoo Finance</span>FTC drafts complaint against Amazon...</div>
+      <div class="syndication-item"><span class="syn-pub">Investing.com</span>FTC drafts complaint against Amazon...</div>
+      <div class="syndication-item"><span class="syn-pub">MSN</span>FTC drafts complaint against Amazon...</div>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">GuruFocus</span>
+        <span class="article-headline">Amazon Could Face Billions in Damages from Possible FTC Lawsuit</span>
+      </div>
+    </div>
+    <!-- Article 3: With syndication -->
+    <div class="article-item has-syndication">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">AdExchanger</span>
+        <span class="article-headline">LinkedIn expands CTV ad buying through Amazon DSP partnership</span>
+      </div>
+      <span class="syndication-badge">+1</span>
+    </div>
+
+    <!-- Article 4: Excluded -->
+    <div class="article-item excluded">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch"></div>
+      <div class="article-content">
+        <span class="article-pub">Search Engine Land</span>
+        <span class="article-headline">Amazon Ads launches new brand+ targeting for Sponsored Products</span>
+      </div>
+    </div>
+
+    <!-- Article 5 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">Digiday</span>
+        <span class="article-headline">Media Buying Briefing: What buyers expect from Amazon's upfront pitch</span>
+      </div>
+    </div>
+    <!-- Article 6: Processing -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">The Information</span>
+        <span class="article-headline">Amazon Prime Video ad revenue exceeds expectations in Q2</span>
+      </div>
+      <span class="processing-dot"></span>
+    </div>
+
+    <!-- Article 7 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">The Wall Street Journal</span>
+        <span class="article-headline">Retailers are pouring money into ad businesses. Can they keep growing?</span>
+      </div>
+    </div>
+
+    <!-- Article 8 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">Ad Age</span>
+        <span class="article-headline">Amazon pushes further into sports with new Thursday Night Football ad formats</span>
+      </div>
+    </div>
+    <!-- Article 9: Excluded -->
+    <div class="article-item excluded">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch"></div>
+      <div class="article-content">
+        <span class="article-pub">eMarketer</span>
+        <span class="article-headline">Amazon ads business growth signals retail media dominance</span>
+      </div>
+    </div>
+
+    <!-- Article 10 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">CNBC</span>
+        <span class="article-headline">Amazon's ad business is now bigger than YouTube's</span>
+      </div>
+    </div>
+
+    <!-- Article 11 -->
+    <div class="article-item">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch on"></div>
+      <div class="article-content">
+        <span class="article-pub">Marketing Week</span>
+        <span class="article-headline">Inside Amazon's pitch to brand advertisers at Cannes Lions</span>
+      </div>
+    </div>
+
+    <!-- Article 12: Excluded -->
+    <div class="article-item excluded">
+      <span class="drag-handle">⠿</span>
+      <div class="toggle-switch"></div>
+      <div class="article-content">
+        <span class="article-pub">TechCrunch</span>
+        <span class="article-headline">Amazon reportedly testing AI-generated product review summaries in ads</span>
+      </div>
+    </div>
+
+  </div>
+  <!-- Right: Report Preview -->
+  <div class="panel-right">
+    <div class="preview-toolbar">
+      <h2>Preview</h2>
+      <span class="preview-elements-label">Showing: Summary, Index, Full Text</span>
+    </div>
+    <div class="preview-content">
+      <div class="preview-doc">
+        <div class="preview-date">June 17, 2026</div>
+
+        <!-- Topline Summary Section -->
+        <div class="preview-section">
+          <div class="preview-section-title">TOPLINE SUMMARY</div>
+          <p class="preview-summary">Amazon faces potential FTC action over allegedly misleading sponsored product ads in marketplace search results, with possible damages in the billions. Separately, the company expanded its advertising partnerships with LinkedIn for CTV targeting via Amazon DSP, while industry observers note Amazon's ad business now surpasses YouTube in revenue. Coverage spanned 6 publications with particular focus on regulatory risk and competitive positioning.</p>
+        </div>
+
+        <!-- Coverage Index Section -->
+        <div class="preview-section">
+          <div class="preview-section-title">COVERAGE INDEX</div>
+          <table class="preview-index">
+            <tr><th>Headline</th><th>Publication</th><th>Author</th></tr>
+            <tr><td>FTC drafts complaint against Amazon over misleading ads</td><td>Bloomberg</td><td>Soper, Nylen</td></tr>
+            <tr><td>Amazon Could Face Billions in Damages from Possible FTC Lawsuit</td><td>GuruFocus</td><td>Staff</td></tr>
+            <tr><td>LinkedIn expands CTV ad buying through Amazon DSP</td><td>AdExchanger</td><td>Hercher</td></tr>
+            <tr><td>Media Buying Briefing: What buyers expect from Amazon</td><td>Digiday</td><td>Bürgi</td></tr>
+            <tr><td>Retailers are pouring money into ad businesses</td><td>WSJ</td><td>Vranica</td></tr>
+          </table>
+        </div>
+        <!-- Full Text Section -->
+        <div class="preview-section">
+          <div class="preview-section-title">FULL TEXT</div>
+
+          <div class="preview-article">
+            <h3>FTC drafts complaint against Amazon over misleading ads</h3>
+            <span class="pub-link">Bloomberg</span>
+            <div class="author">Spencer Soper, Leah Nylen</div>
+            <p>The Federal Trade Commission has drafted a complaint against Amazon.com Inc. over ads in its search results that regulators say mislead consumers, according to people familiar with the matter.</p>
+            <p>The draft complaint focuses on so-called sponsored product listings that appear alongside organic search results on Amazon's platform. The FTC argues these ads are not clearly distinguished from non-paid results.</p>
+          </div>
+
+          <div class="preview-article">
+            <h3>Amazon Could Face Billions in Damages from Possible FTC Lawsuit</h3>
+            <span class="pub-link">GuruFocus</span>
+            <div class="author">Staff Reporter</div>
+            <p>Amazon faces potential liability in the billions if the Federal Trade Commission proceeds with a complaint over allegedly misleading advertisements in its marketplace search results.</p>
+          </div>
+
+          <div class="preview-article">
+            <h3>LinkedIn expands CTV ad buying through Amazon DSP partnership</h3>
+            <span class="pub-link">AdExchanger</span>
+            <div class="author">James Hercher</div>
+            <p>LinkedIn is expanding its connected TV advertising capabilities through a partnership with Amazon's demand-side platform, giving B2B marketers a new way to reach professional audiences on streaming services.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+<style>
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 5px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary { background: #2a7ae2; color: white; }
+    .btn-primary:hover { background: #1d5fb5; }
+    .btn-outline { background: white; border: 1px solid #ddd; color: #555; }
+    .btn-outline:hover { background: #f8f8f8; }
+    .team-avatars { display: flex; align-items: center; }
+    .avatar {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid white; display: flex; align-items: center;
+      justify-content: center; font-size: 9px; font-weight: 700;
+      color: white; margin-left: -5px;
+    }
+    .avatar:first-child { margin-left: 0; }
+    .avatar.blue { background: #2a7ae2; }
+    .avatar.green { background: #4caf50; }
+    .avatar.purple { background: #7c4dff; }
+    .shared-label { font-size: 10px; color: #888; margin-left: 6px; }
+</style>
+<style>
+    /* Elements Panel */
+    .elements-panel {
+      position: absolute;
+      top: 44px;
+      right: 180px;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 16px;
+      width: 300px;
+      z-index: 200;
+    }
+    .elements-header {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .elements-hint {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+    .element-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .element-option:last-child { border-bottom: none; }
+    .element-option input { margin-top: 2px; }
+    .el-name { font-weight: 600; display: block; }
+    .el-desc { font-size: 10px; color: #888; display: block; margin-top: 1px; }
+</style>
+<style>
+    /* Stats Bar */
+    .stats-bar {
+      background: white;
+      border-bottom: 1px solid #eee;
+      padding: 6px 24px;
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+    }
+    .stat { display: flex; align-items: center; gap: 4px; }
+    .stat-number { font-weight: 700; color: #2a7ae2; }
+    .stat-label { color: #666; }
+
+    /* Main Layout */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: calc(100vh - 90px);
+    }
+
+    /* Left Panel */
+    .panel-left {
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+      background: white;
+    }
+    .panel-header {
+      padding: 10px 16px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: white;
+      z-index: 10;
+    }
+    .panel-header h2 {
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .filter-tabs { display: flex; gap: 3px; }
+    .filter-tab {
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      cursor: pointer;
+      background: #f0f0f0;
+      color: #666;
+    }
+    .filter-tab.active { background: #2a7ae2; color: white; }
+</style>
+<style>
+    /* Article Items — Compact */
+    .article-item {
+      padding: 7px 16px;
+      border-bottom: 1px solid #f4f4f4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      transition: background 0.1s;
+    }
+    .article-item:hover { background: #fafbfc; }
+    .article-item.excluded { opacity: 0.4; }
+    .article-item.has-syndication { background: #f8f9ff; border-left: 3px solid #2a7ae2; }
+    .drag-handle {
+      cursor: grab; color: #ccc; font-size: 13px; user-select: none; flex-shrink: 0;
+    }
+    .drag-handle:hover { color: #999; }
+    .toggle-switch {
+      position: relative; width: 28px; height: 16px;
+      background: #ddd; border-radius: 8px; cursor: pointer;
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .toggle-switch.on { background: #4caf50; }
+    .toggle-switch::after {
+      content: ""; position: absolute;
+      width: 12px; height: 12px; background: white;
+      border-radius: 50%; top: 2px; left: 2px; transition: left 0.2s;
+    }
+    .toggle-switch.on::after { left: 14px; }
+    .article-content {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+      overflow: hidden;
+    }
+    .article-pub {
+      font-size: 11px; color: #2a7ae2; font-weight: 700;
+      flex-shrink: 0; min-width: 80px;
+    }
+    .article-headline {
+      font-size: 12px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .syndication-badge {
+      font-size: 10px; background: #e8f0fe; color: #2a7ae2;
+      padding: 1px 6px; border-radius: 3px; font-weight: 600; flex-shrink: 0;
+    }
+    .processing-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #2a7ae2; flex-shrink: 0;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+</style>
+<style>
+    /* Syndication List */
+    .syndication-list {
+      padding: 0 16px 0 52px;
+      background: #f8f9ff;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .syndication-item {
+      padding: 4px 0;
+      font-size: 11px;
+      color: #888;
+      border-bottom: 1px solid #eef0f8;
+      display: flex;
+      gap: 6px;
+    }
+    .syndication-item:last-child { border-bottom: none; }
+    .syn-pub { font-weight: 600; color: #666; min-width: 80px; flex-shrink: 0; }
+
+    /* Right Panel: Preview */
+    .panel-right {
+      overflow-y: auto;
+      background: #f0f1f3;
+    }
+    .preview-toolbar {
+      padding: 10px 20px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: #f0f1f3;
+      z-index: 10;
+    }
+    .preview-toolbar h2 {
+      font-size: 11px; font-weight: 600; color: #888;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .preview-elements-label {
+      font-size: 10px; color: #888;
+    }
+    .preview-content {
+      padding: 24px;
+    }
+    .preview-doc {
+      background: white;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+      border-radius: 3px;
+      padding: 40px 48px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .preview-date {
+      font-size: 11px; color: #888; margin-bottom: 24px;
+      font-family: Calibri, sans-serif;
+    }
+</style>
+<style>
+    /* Preview Sections */
+    .preview-section {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .preview-section:last-child { border-bottom: none; }
+    .preview-section-title {
+      font-size: 10px; font-weight: 700; color: #888;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .preview-summary {
+      font-family: Calibri, sans-serif;
+      font-size: 12px; line-height: 1.6; color: #333;
+    }
+    .preview-index {
+      width: 100%; border-collapse: collapse;
+      font-family: Calibri, sans-serif; font-size: 11px;
+    }
+    .preview-index th {
+      text-align: left; font-weight: 600; color: #555;
+      padding: 4px 8px 4px 0; border-bottom: 1px solid #ddd;
+    }
+    .preview-index td {
+      padding: 4px 8px 4px 0; border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
+    .preview-article {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .preview-article:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .preview-article h3 {
+      font-family: Calibri, sans-serif;
+      font-size: 14px; font-weight: 700; margin-bottom: 2px;
+    }
+    .preview-article .pub-link {
+      font-family: Calibri, sans-serif;
+      font-size: 11px; color: #2a7ae2; text-decoration: underline; display: block;
+    }
+    .preview-article .author {
+      font-family: Calibri, sans-serif;
+      font-size: 11px; color: #666; font-style: italic; margin-bottom: 8px;
+    }
+    .preview-article p {
+      font-family: Calibri, sans-serif;
+      font-size: 11px; color: #333; line-height: 1.6; margin-bottom: 6px;
+    }
+</style>
+
+<script>
+  // Toggle elements panel
+  document.getElementById('elementsBtn').addEventListener('click', function() {
+    const panel = document.getElementById('elementsPanel');
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+</script>
+
+</body>
+</html>

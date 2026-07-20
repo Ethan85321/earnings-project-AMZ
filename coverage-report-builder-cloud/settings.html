@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Coverage Report — Settings</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 24px;
+      color: #1a1a1a;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .field-hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 3px;
+    }
+    input[type="password"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 13px;
+      background: #fafafa;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2a7ae2;
+      background: #fff;
+    }
+    .key-display {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+      font-family: monospace;
+    }
+    .btn-save {
+      padding: 10px 24px;
+      background: #2a7ae2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-save:hover { background: #1d5fb5; }
+    .message {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+    .message.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .message.error {
+      display: block;
+      background: #fdeaea;
+      color: #c62828;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #2a7ae2;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .section-divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+  <p class="subtitle">Connect your AWS account to enable AI-powered article cleaning via Amazon Bedrock.</p>
+
+  <div class="field">
+    <label for="accessKeyId">AWS Access Key ID</label>
+    <input type="text" id="accessKeyId" placeholder="AKIA...">
+    <div class="key-display" id="keyDisplay"></div>
+  </div>
+
+  <div class="field">
+    <label for="secretKey">AWS Secret Access Key</label>
+    <input type="password" id="secretKey" placeholder="Enter secret key">
+    <p class="field-hint">Stored locally in extension storage. Never sent anywhere except AWS.</p>
+  </div>
+
+  <hr class="section-divider">
+
+  <div class="field">
+    <label for="region">AWS Region</label>
+    <select id="region">
+      <option value="us-east-1">US East (N. Virginia)</option>
+      <option value="us-west-2">US West (Oregon)</option>
+      <option value="eu-west-1">Europe (Ireland)</option>
+      <option value="ap-northeast-1">Asia Pacific (Tokyo)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="modelId">Model</label>
+    <select id="modelId">
+      <option value="us.anthropic.claude-haiku-4-5-20251001-v1:0">Claude Haiku 4.5 (fast, cheap)</option>
+      <option value="us.anthropic.claude-sonnet-4-20250514-v1:0">Claude Sonnet 4 (highest quality)</option>
+    </select>
+  </div>
+
+  <button class="btn-save" id="saveBtn">Save</button>
+  <div class="message" id="message"></div>
+
+  <a href="#" class="back-link" id="backLink">← Close</a>
+
+  <script src="settings.js"></script>
+</body>
+</html>
